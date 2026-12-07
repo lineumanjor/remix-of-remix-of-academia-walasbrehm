@@ -1,7 +1,9 @@
 # Academia WalasBrehm — Phase 1
 
-- [ ] Enable Lovable Cloud and set up sign-in, session handling, and recovery.
-- [ ] Store account profiles and customer contact/location fields; keep all four roles in a separate, server-validated role table with RLS.
-- [ ] Rebuild the approved home screen for desktop and mobile, using the supplied logo and newly generated imagery with fictional catalogue data.
+- [x] Connect Lovable Cloud and enable email, Google, and Lovable sign-in providers.
+- [x] Create protected profiles, customer contact/location fields, separate role records, server-checked role administration, and signup defaults.
+- [ ] Build sign-in/sign-out, confirmation, password recovery, and profile editing screens; the first Administrator still requires the user's chosen account email.
+- [ ] Rebuild the approved home screen for desktop and mobile, using the supplied logo and fictional catalogue data.
+- [ ] Add original hero, product, and fictional-agent imagery after image credits are available or the user approves an illustrated alternative; never reuse reference photos.
 - [ ] Add protected starting pages for Cliente, Agente, Representante, and Administrador, including role-aware navigation and useful loading, empty, and error states.
 - [ ] Verify account/profile and role boundaries, test the 7-step tracking presentation, check both reference canvas sizes, and commit the finished Phase 1 changes.

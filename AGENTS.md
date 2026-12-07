@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Lovable Cloud owns authentication and persistent application data; use its generated client/session middleware and TanStack `createServerFn` for privileged app operations so server checks and database policies remain the trust boundary.
