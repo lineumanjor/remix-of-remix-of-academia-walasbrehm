@@ -129,7 +129,7 @@ function SideNav({ active, onNav, isAdmin, onAdminNavigate }: {
       )}
       <div className="mt-5 rounded-xl border border-gold-line bg-[radial-gradient(ellipse_at_bottom,var(--gold-line),transparent_70%)] p-4 text-center">
         <Crown className="mx-auto size-9 text-premium" fill="currentColor" />
-        <p className="mt-1 font-display text-xl font-bold leading-tight text-premium">Walabram Premium</p>
+        <p className="mt-1 font-display text-xl font-bold leading-tight text-premium">Walabrehm Premium</p>
         <p className="mt-1.5 text-sm text-foreground/90">Mais vantagens para si!</p>
         <GoldButton className="mt-3 px-4 py-1.5 text-sm">Saiba Mais <ArrowRight className="size-4" /></GoldButton>
       </div>
