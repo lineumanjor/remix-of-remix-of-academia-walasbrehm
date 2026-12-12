@@ -8,8 +8,8 @@ export function Logo({ className }: { className?: string }) {
 
 // Links are placeholders until the administrator configures them.
 const SOCIALS = [
-  { name: "WhatsApp", Icon: SiWhatsapp, cls: "bg-[#25D366]", href: "https://wa.me/" },
-  { name: "Telegram", Icon: SiTelegram, cls: "bg-[#26A5E4]", href: "https://t.me/" },
+  { name: "facebook", Icon: Sifacebook, cls: "bg-[#26A5E4]", href: "https://https://www.facebook.com/p/Academia-WB-61583876072798/ }
+  { name: "WhatsApp", Icon: SiWhatsapp, cls: "bg-[#25D366]", href: "https://wa.me/951736166" },
   { name: "YouTube", Icon: SiYoutube, cls: "bg-[#FF0000]", href: "https://youtube.com/" },
   { name: "TikTok", Icon: SiTiktok, cls: "bg-[#010101] ring-1 ring-white/30", href: "https://tiktok.com/" },
   { name: "Instagram", Icon: SiInstagram, cls: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]", href: "https://instagram.com/" },
