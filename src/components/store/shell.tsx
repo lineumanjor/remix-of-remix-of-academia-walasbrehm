@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   House, LayoutGrid, ClipboardList, MessageCircleMore, LocateFixed, Heart, User, CircleHelp,
-  Crown, Search, MapPin, ChevronDown, Bell, Menu, ArrowRight, LogOut, LogIn, X,
+  Crown, Search, MapPin, ChevronDown, Bell, Menu, ArrowRight, LogOut, LogIn, X, ShieldCheck,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -43,6 +43,7 @@ export function StoreShell({ active, onNav, children, search, onSearch }: {
   const [menuOpen, setMenuOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const navigate = useNavigate();
+  const profile = useProfile();
   const go = (k: NavKey) => {
     setMenuOpen(false);
     if (k === "perfil") { void navigate({ to: "/perfil" }); return; }
@@ -51,10 +52,10 @@ export function StoreShell({ active, onNav, children, search, onSearch }: {
   };
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header search={search} onSearch={onSearch} onMenu={() => setMenuOpen(true)} />
+      <Header search={search} onSearch={onSearch} onMenu={() => setMenuOpen(true)} profile={profile} />
       <div className="flex">
         <aside className="sticky top-[72px] hidden h-[calc(100vh-72px)] w-[200px] shrink-0 flex-col border-r border-gold-line/30 bg-sidebar px-3 py-4 lg:flex">
-          <SideNav active={active} onNav={go} />
+          <SideNav active={active} onNav={go} isAdmin={profile?.role === "administrador"} onAdminNavigate={() => setMenuOpen(false)} />
         </aside>
         <main className="min-w-0 flex-1 pb-20 lg:pb-0">{children}</main>
       </div>
@@ -78,7 +79,9 @@ export function StoreShell({ active, onNav, children, search, onSearch }: {
             <Logo className="h-9" />
             <button aria-label="Fechar menu" onClick={() => setMenuOpen(false)} className="p-1 text-muted-foreground"><X className="size-5" /></button>
           </div>
-          <div className="flex h-[calc(100%-60px)] flex-col"><SideNav active={active} onNav={go} /></div>
+          <div className="flex h-[calc(100%-60px)] flex-col">
+            <SideNav active={active} onNav={go} isAdmin={profile?.role === "administrador"} onAdminNavigate={() => setMenuOpen(false)} />
+          </div>
         </SheetContent>
       </Sheet>
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
@@ -95,7 +98,12 @@ export function StoreShell({ active, onNav, children, search, onSearch }: {
   );
 }
 
-function SideNav({ active, onNav }: { active: NavKey; onNav: (k: NavKey) => void }) {
+function SideNav({ active, onNav, isAdmin, onAdminNavigate }: {
+  active: NavKey;
+  onNav: (k: NavKey) => void;
+  isAdmin: boolean;
+  onAdminNavigate: () => void;
+}) {
   return (
     <>
       <nav className="flex flex-col gap-1">
@@ -109,6 +117,16 @@ function SideNav({ active, onNav }: { active: NavKey; onNav: (k: NavKey) => void
           </button>
         ))}
       </nav>
+      {isAdmin && (
+        <Link
+          to="/admin"
+          onClick={onAdminNavigate}
+          className="mt-2 flex items-center gap-3 rounded-lg border border-gold-line/40 px-3 py-2.5 text-left text-[15px] font-semibold text-gold transition hover:bg-surface-2"
+        >
+          <ShieldCheck className="size-5 shrink-0 text-gold" />
+          <span>Painel de Administração</span>
+        </Link>
+      )}
       <div className="mt-5 rounded-xl border border-gold-line bg-[radial-gradient(ellipse_at_bottom,var(--gold-line),transparent_70%)] p-4 text-center">
         <Crown className="mx-auto size-9 text-premium" fill="currentColor" />
         <p className="mt-1 font-display text-xl font-bold leading-tight text-premium">Walabram Premium</p>
@@ -120,9 +138,13 @@ function SideNav({ active, onNav }: { active: NavKey; onNav: (k: NavKey) => void
   );
 }
 
-function Header({ search, onSearch, onMenu }: { search?: string | undefined; onSearch?: ((v: string) => void) | undefined; onMenu: () => void }) {
+function Header({ search, onSearch, onMenu, profile }: {
+  search?: string | undefined;
+  onSearch?: ((v: string) => void) | undefined;
+  onMenu: () => void;
+  profile: { name: string; role: string | null } | null;
+}) {
   const { session } = useAuth();
-  const profile = useProfile();
   const [province, setProvince] = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -181,6 +203,11 @@ function Header({ search, onSearch, onMenu }: { search?: string | undefined; onS
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="border-gold-line bg-popover">
                 <DropdownMenuItem onClick={() => navigate({ to: "/perfil" })}><User className="size-4" /> Perfil</DropdownMenuItem>
+                {profile?.role === "administrador" && (
+                  <DropdownMenuItem onClick={() => navigate({ to: "/admin" })}>
+                    <ShieldCheck className="size-4 text-gold" /> Painel de Administração
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={signOut}><LogOut className="size-4" /> Sair</DropdownMenuItem>
               </DropdownMenuContent>
